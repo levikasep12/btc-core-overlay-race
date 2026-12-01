@@ -7,9 +7,9 @@
 Core-and-overlay BTC bot for the 1-minute bars race. Diagnostics on the
 published dev windows showed 1-minute signals carry at most ~15 bps of
 forward edge against 20-30 bps round-trip costs, so active scalping loses;
-only buy-and-hold made money. This bot holds a core long position (80% of
+only buy-and-hold made money. This bot holds a core long position (85% of
 equity, 88% in a strong regime) as its drift engine, protects it with a
-regime exit (60-bar return under -75 bps) and a -65 bps hard stop, and
+regime exit (60-bar return under -75 bps) and a -55 bps hard stop, and
 reaches the 20-trade guardrail with small add/trim cycles around the core
 plus split orders. While the core is off, small pace trades on 5-bar dips
 keep the trade count moving. Deterministic: no clock, no randomness.

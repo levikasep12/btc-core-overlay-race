@@ -4,7 +4,7 @@ Diagnostics on the published dev windows: 1-minute signals carry at most
 ~15 bps of forward edge against 20-30 bps round-trip costs, so active
 scalping loses; only buy-and-hold made money. This bot therefore holds a
 core long position as its drift engine, protects it with a regime exit
-(the 60-bar return under -75 bps) and a -65 bps hard stop, and reaches
+(the 60-bar return under -75 bps) and a -55 bps hard stop, and reaches
 the 20-trade guardrail with small add/trim cycles around the core plus
 split orders (the replay aggregates split orders' price impact, so
 splitting costs nothing extra). While the core is off, small pace trades
@@ -22,7 +22,7 @@ SYMBOL = "CBBTC"
 QUOTE_SCALE = 6  # USDC decimals; amounts below are in whole USDC unless noted
 
 # core position
-CORE_SIZE = 0.80
+CORE_SIZE = 0.85
 CORE_SIZE_STRONG = 0.88
 STRONG_BPS = 60.0
 CORE_SPLIT = 2
@@ -31,7 +31,7 @@ EXIT_LOOK = 60
 EXIT_BPS = -75.0
 REENTRY_BPS = 25.0
 REENTRY_RET30_BPS = 15.0
-HARD_SL_BPS = -65.0
+HARD_SL_BPS = -55.0
 EXIT_COOLDOWN = 20
 CASH_RESERVE_USD = 120.0
 
