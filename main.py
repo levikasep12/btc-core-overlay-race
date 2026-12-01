@@ -69,6 +69,7 @@ class CoreBot:
         self.pending_core = False
         self.pending_overlay = False
         self.pending_pace = False
+        self.oid = 0
 
     # -- fills ------------------------------------------------------------
     def on_fills(self, batch):
@@ -128,12 +129,16 @@ class CoreBot:
         look = min(EXIT_LOOK, n - 1)
         regime = ret_bps(look)
 
+        def next_id(tag, i):
+            self.oid += 1
+            return f"{tag}{i + 1}-{self.oid}"
+
         def buy_orders(usd, legs, tag):
             each = int(usd * 10 ** QUOTE_SCALE) // legs
             return [
                 {
                     "side": "buy",
-                    "client_id": f"{tag}{i + 1}",
+                    "client_id": next_id(tag, i),
                     "symbol": SYMBOL,
                     "notional_quote_units": each,
                     "max_slippage_bps": MAX_SLIPPAGE_BPS,
@@ -152,7 +157,7 @@ class CoreBot:
             return [
                 {
                     "side": "sell",
-                    "client_id": f"{tag}{i + 1}",
+                    "client_id": next_id(tag, i),
                     "symbol": SYMBOL,
                     "qty": q,
                     "max_slippage_bps": MAX_SLIPPAGE_BPS,
@@ -184,7 +189,7 @@ class CoreBot:
                         return [
                             {
                                 "side": "sell",
-                                "client_id": "ovx1",
+                                "client_id": next_id("ovx", 0),
                                 "symbol": SYMBOL,
                                 "qty": qty,
                                 "max_slippage_bps": MAX_SLIPPAGE_BPS,
